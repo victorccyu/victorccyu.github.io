@@ -244,9 +244,10 @@
   @media (max-width: 640px) { .outside { grid-template-columns: minmax(0, 1fr); } }
 
   /* Footer koi pond */
-  .pond { display: block; position: relative; left: 50%; width: 100vw; max-width: 100vw; transform: translateX(-50%); height: 170px; margin: 0 0 8px; border-radius: 0; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; touch-action: manipulation; }
-  footer p.pond-hint { font-size: 13px; margin-bottom: 28px; }
+  .pond { display: block; position: relative; left: 50%; width: 100vw; max-width: 100vw; transform: translateX(-50%); height: 340px; margin: 0 0 8px; border-radius: 0; background: #eaf1f4; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; touch-action: manipulation; }
+  footer p.pond-hint { font-size: 14px; margin: 0 auto 28px; max-width: none; text-align: center; }
   html:not(.js) .pond, html:not(.js) .pond-hint { display: none; }
+  @media (max-width: 640px) { .pond { height: 240px; } }
   @media (prefers-reduced-motion: reduce) { .pond-hint { display: none; } .pond { cursor: default; } }
 
   /* Journey timeline: the line draws in as you scroll */
@@ -598,7 +599,7 @@
   
   <footer id="contact" class="reveal">
     <canvas class="pond" aria-hidden="true"></canvas>
-    <p class="pond-hint">Click the pond to feed the koi.</p>
+    <p class="pond-hint">Click the pond to feed the koi!</p>
     <p>Open to business analyst and process improvement roles starting summer 2027.</p>
     <p>
       <a href="mailto:vya9@sfu.ca">vya9@sfu.ca</a> &nbsp;·&nbsp;
@@ -864,6 +865,26 @@
       }
       for (k = food.length - 1; k >= 0; k--) { food[k].age += dt; if (food[k].age > 20) food.splice(k, 1); }
     }
+    function label() {
+      ctx.save(); ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.font = '700 13px Inter, system-ui, sans-serif'; ctx.fillStyle = '#475569';
+      ctx.fillText('SFU AQ POND', 20, 16); ctx.restore();
+    }
+    /* Stepping-stone walkway across the pond, after the one in SFU's reflecting pool. Koi swim under it. */
+    function walkway() {
+      var n = Math.max(10, Math.round(h / 22)), rh = h / n, gap = 3, sw = w < 640 ? 52 : 79, i, u, cx, wd, x;
+      for (i = 0; i < n; i++) {
+        u = (i + 0.5) / n;
+        cx = w * (0.5 + 0.035 * Math.sin(u * 6.28));
+        wd = sw * (0.85 + 0.3 * ((i * 5) % 4) / 3);
+        x = cx - wd / 2 + (i % 2 ? 1 : -1) * (w < 640 ? 4 : 8);
+        ctx.globalAlpha = 0.14; ctx.fillStyle = '#0f172a'; ctx.fillRect(x + 3, i * rh + 4, wd, rh - gap);
+        ctx.globalAlpha = 0.95; ctx.fillStyle = '#c9ced4'; ctx.fillRect(x, i * rh, wd, rh - gap);
+        ctx.fillStyle = '#e5e8ec'; ctx.fillRect(x, i * rh, wd, 2);
+        ctx.fillStyle = '#9ba3ad'; ctx.fillRect(x, i * rh + rh - gap - 2, wd, 2);
+      }
+      ctx.globalAlpha = P.opacity;
+    }
     function draw() {
       ctx.clearRect(0, 0, w, h);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = P.opacity;
@@ -883,6 +904,7 @@
           ctx.restore();
         }
       }
+      walkway(); label();
       ctx.font = '700 12px ui-monospace, Menlo, Consolas, monospace'; ctx.fillStyle = '#b45309';
       for (k = 0; k < food.length; k++) ctx.fillText('*', food[k].x, food[k].y);
       ctx.globalAlpha = 1;
