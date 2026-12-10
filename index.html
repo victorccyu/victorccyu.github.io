@@ -244,7 +244,7 @@
   @media (max-width: 640px) { .outside { grid-template-columns: minmax(0, 1fr); } }
 
   /* Footer koi pond */
-  .pond { display: block; width: 100%; height: 150px; margin: 0 0 8px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; touch-action: manipulation; }
+  .pond { display: block; position: relative; left: 50%; width: 100vw; max-width: 100vw; transform: translateX(-50%); height: 170px; margin: 0 0 8px; border-radius: 0; background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; touch-action: manipulation; }
   footer p.pond-hint { font-size: 13px; margin-bottom: 28px; }
   html:not(.js) .pond, html:not(.js) .pond-hint { display: none; }
   @media (prefers-reduced-motion: reduce) { .pond-hint { display: none; } .pond { cursor: default; } }
