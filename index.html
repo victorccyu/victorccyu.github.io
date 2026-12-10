@@ -88,8 +88,8 @@
   .hero { padding: 96px 0 56px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
   .hero-field { position: absolute; left: 50%; top: -40px; width: 100vw; height: calc(100% + 40px); transform: translateX(-50%); z-index: -1; pointer-events: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
-  .headshot { width: 200px; height: 200px; border-radius: 16px; object-fit: cover; background: var(--panel); border: 1px solid var(--line); }
-  @media (max-width: 640px) { .hero { grid-template-columns: minmax(0, 1fr); } .headshot { width: 160px; height: 160px; order: -1; } }
+  .headshot { width: 300px; height: 300px; border-radius: 16px; object-fit: cover; background: var(--panel); border: 1px solid var(--line); }
+  @media (max-width: 640px) { .hero { grid-template-columns: minmax(0, 1fr); } .headshot { width: 220px; height: 220px; order: -1; } }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); margin: 0 0 14px; }
   h1 { font-size: clamp(38px, 6.5vw, 56px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 20px; font-weight: 700; }
   .lede { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 0 32px; }
@@ -264,6 +264,13 @@
   .stop.next.on::before { background: var(--bg); }
   .yr { margin: 0; text-align: right; font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
   .stop .job { margin-bottom: 0; }
+  .job-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .job-top + .meta { margin-top: -8px; }
+  .job-top h3 { margin: 0; }
+  .job-top .dates { margin: 0; font-size: 14px; color: var(--muted, #64748b); white-space: nowrap; }
+  .has-logo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .emp { height: auto; flex: none; }
+  .logo-vch { width: 175px; } .logo-sc { width: 165px; } .logo-bby { width: 120px; } .logo-cc { width: 230px; }
   .stop .job > p:last-child { margin-bottom: 0; }
   .stop.next .job { border-style: dashed; background: var(--panel); }
   @media (max-width: 640px) {
@@ -272,6 +279,8 @@
     .stop::before { left: 0; }
     .yr { text-align: left; }
     .stop .job { padding: 18px 18px; }
+    .job-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .logo-vch { width: 140px; } .logo-sc { width: 130px; } .logo-bby { width: 96px; } .logo-cc { width: 180px; }
   }
   @media (prefers-reduced-motion: reduce) { .js .tl-fill { transform: none; } .stop::before { transition: none; } }
 
@@ -369,8 +378,8 @@
       <li class="stop">
         <p class="yr">2026</p>
         <div class="job">
-          <h3>Business Analyst Co-op, Vancouver Coastal Health</h3>
-          <p class="meta">May 2026 to September 2026 · Data &amp; Analytics, Process Improvement</p>
+          <div class="job-top"><h3 class="has-logo">Business Analyst Co-op <img class="emp logo-vch" src="images/logo-vch.png" width="260" height="66" alt="Vancouver Coastal Health" loading="lazy"></h3><p class="dates">May 2026 to September 2026</p></div>
+          <p class="meta">Financial Applications and Analytics, Process Improvement</p>
           <ul class="points">
             <li>Rolled out a compliance automation across six departments and tested an invoice automation. Both are case studies below.</li>
             <li>Wrote the guides for a new mileage and parking reimbursement process, helping cut processing time by 60%.</li>
@@ -382,8 +391,7 @@
       <li class="stop">
         <p class="yr">2025</p>
         <div class="job">
-          <h3>Procurement Co-op, SignalChem Biotech</h3>
-          <p class="meta">September 2025 to April 2026 · Richmond, BC</p>
+          <div class="job-top"><h3 class="has-logo">Procurement Co-op <img class="emp logo-sc" src="images/logo-signalchem.png" width="260" height="75" alt="SignalChem Biotech" loading="lazy"></h3><p class="dates">September 2025 to April 2026</p></div>
           <ul class="points">
             <li>Ran procurement for 6 lab teams and 400+ purchase requests, negotiating discounts on 80% of purchases.</li>
             <li>Found nearly $40K in potential shipping savings. Case study below.</li>
@@ -395,8 +403,8 @@
       <li class="stop">
         <p class="yr">2024</p>
         <div class="job">
-          <h3>Food Service Lead Hand, City of Burnaby</h3>
-          <p class="meta">March 2024 to present · Burnaby Mountain Restaurant</p>
+          <div class="job-top"><h3 class="has-logo">Food Service Lead Hand <img class="emp logo-bby" src="images/logo-burnaby.png" width="260" height="108" alt="City of Burnaby" loading="lazy"></h3><p class="dates">March 2024 to present</p></div>
+          <p class="meta">Burnaby Mountain Restaurant</p>
           <p>Still in a kitchen, alongside school.</p>
         </div>
       </li>
@@ -404,8 +412,7 @@
       <li class="stop">
         <p class="yr">2020</p>
         <div class="job">
-          <h3>Lead Cook, Cactus Club Cafe</h3>
-          <p class="meta">July 2020 to January 2023 · Burnaby</p>
+          <div class="job-top"><h3 class="has-logo">Lead Cook <img class="emp logo-cc" src="images/logo-cactus.png" width="360" height="26" alt="Cactus Club Cafe" loading="lazy"></h3><p class="dates">July 2020 to January 2023</p></div>
           <p>My first job. I started in grade 10 and stayed two and a half years.</p>
         </div>
       </li>
