@@ -45,7 +45,7 @@
     position: relative;
     overflow-x: hidden;
   }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
   /* Background bubbles: faint, slow, decorative */
   .bubbles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
@@ -211,7 +211,7 @@
   nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   /* MISA orbit: VP in the centre, 10 directors, 60 members */
-  .misa-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: 32px; }
+  .misa-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 32px; }
   .misa-head .misa-meta { margin-bottom: 0; }
   .orbit { width: calc(210px * var(--oz, 1)); height: auto; display: block; overflow: visible; }
   .o-track { fill: none; stroke: rgba(167,214,255,.22); stroke-width: 1; }
@@ -303,15 +303,14 @@
 </head>
 <body>
 
-<div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
 <nav>
   <div class="wrap">
     <a class="logo" href="#top">Victor Yu</a>
     <ul>
-      <li><a href="#experience">Experience</a></li>
+      <li><a href="#experience">Journey</a></li>
       <li><a href="#cases">Case studies</a></li>
-      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#leadership">At Beedie</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -361,34 +360,10 @@
     <h2>Journey</h2>
     <ol class="tl">
       <li class="tl-fill" aria-hidden="true"></li>
-      <li class="stop">
-        <p class="yr">2020</p>
-        <div class="job">
-          <h3>Lead Cook, Cactus Club Cafe</h3>
-          <p class="meta">July 2020 to January 2023 · Burnaby</p>
-          <p>My first job. I started in grade 10 and stayed two and a half years.</p>
-        </div>
-      </li>
-      <li class="stop">
-        <p class="yr">2024</p>
-        <div class="job">
-          <h3>Food Service Lead Hand, City of Burnaby</h3>
-          <p class="meta">March 2024 to present · Burnaby Mountain Restaurant</p>
-          <p>Still in a kitchen, alongside school.</p>
-        </div>
-      </li>
-      <li class="stop">
-        <p class="yr">2025</p>
-        <div class="job">
-          <h3>Procurement Co-op, SignalChem Biotech</h3>
-          <p class="meta">September 2025 to April 2026 · Richmond, BC</p>
-          <ul class="points">
-            <li>Ran procurement for 6 lab teams and 400+ purchase requests, negotiating discounts on 80% of purchases.</li>
-            <li>Found nearly $40K in potential shipping savings. Case study below.</li>
-            <li>Rebuilt the inventory room with an 8-step shelf count and reorder points that keep 3 months of critical supplies on hand.</li>
-          </ul>
-        </div>
-      </li>
+
+      
+    
+
       <li class="stop">
         <p class="yr">2026</p>
         <div class="job">
@@ -401,11 +376,35 @@
           </ul>
         </div>
       </li>
-      <li class="stop next">
-        <p class="yr">2027</p>
+
+      <li class="stop">
+        <p class="yr">2025</p>
         <div class="job">
-          <h3>What's next</h3>
-          <p>Graduating in June and looking for a business analyst or process improvement role.</p>
+          <h3>Procurement Co-op, SignalChem Biotech</h3>
+          <p class="meta">September 2025 to April 2026 · Richmond, BC</p>
+          <ul class="points">
+            <li>Ran procurement for 6 lab teams and 400+ purchase requests, negotiating discounts on 80% of purchases.</li>
+            <li>Found nearly $40K in potential shipping savings. Case study below.</li>
+            <li>Rebuilt the inventory room with an 8-step shelf count and reorder points that keep 3 months of critical supplies on hand.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="stop">
+        <p class="yr">2024</p>
+        <div class="job">
+          <h3>Food Service Lead Hand, City of Burnaby</h3>
+          <p class="meta">March 2024 to present · Burnaby Mountain Restaurant</p>
+          <p>Still in a kitchen, alongside school.</p>
+        </div>
+      </li>
+
+      <li class="stop">
+        <p class="yr">2020</p>
+        <div class="job">
+          <h3>Lead Cook, Cactus Club Cafe</h3>
+          <p class="meta">July 2020 to January 2023 · Burnaby</p>
+          <p>My first job. I started in grade 10 and stayed two and a half years.</p>
         </div>
       </li>
     </ol>
@@ -467,7 +466,7 @@
 
     <article class="case">
       <p class="big">~$102M</p>
-      <p class="big-label">in projected savings</p>
+      <p class="big-label">in projected savings, hackathon model</p>
       <p class="org">SFU Business Analytics Hackathon · 3rd of 21 teams</p>
       <h3>BC Hydro supply chain resilience</h3>
       <p class="sum">We simulated a 25% tariff on BC Hydro's supply chain and recommended where to re-source.</p>
@@ -487,7 +486,7 @@
     </article>
     <article class="case">
       <p class="big">2 kitchens</p>
-      <p class="big-label">one shared ordering system</p>
+      <p class="big-label">one recommended ordering system</p>
       <p class="org">Supply Chain Edge · SFU Beedie</p>
       <h3>Scaling BAK'D to two locations</h3>
       <p class="sum">Our team gave a growing cookie shop a plan to run ordering, suppliers and recipes across two kitchens.</p>
@@ -496,7 +495,7 @@
         <dl>
           <dt>Problem</dt><dd>BAK'D was growing from one location to two, and its ordering, supplier and recipe routines were built for one kitchen.</dd>
           <dt>Approach</dt><dd>I covered the customer and sales analysis that showed where production mattered most. The team built three recommendations on it.</dd>
-          <dt>Result</dt><dd>One live Google Sheets inventory tracker shared by both locations, combined supplier orders to reach volume pricing, and a recipe master book to keep both kitchens consistent. We presented to BAK'D in July 2026.</dd>
+          <dt>Recommended</dt><dd>One live Google Sheets inventory tracker shared by both locations, combined supplier orders to reach volume pricing, and a recipe master book to keep both kitchens consistent. We presented the plan to BAK'D in July 2026.</dd>
         </dl>
       </details>
       <p class="stack">Google Sheets</p>
@@ -517,12 +516,7 @@
           <h3>Vice President</h3>
           <p class="misa-meta">SFU Management Information Systems Association · April 2026 to present</p>
         </div>
-        <svg class="orbit" viewBox="-112 -112 224 224" aria-hidden="true" focusable="false">
-        <circle class="o-track" r="58"/><circle class="o-track" r="100"/>
-        <g class="o-outer"><circle class="o-mem" cx="0.0" cy="-100.0" r="2.2"/><circle class="o-mem" cx="10.5" cy="-99.5" r="2.2"/><circle class="o-mem" cx="20.8" cy="-97.8" r="2.2"/><circle class="o-mem" cx="30.9" cy="-95.1" r="2.2"/><circle class="o-mem" cx="40.7" cy="-91.4" r="2.2"/><circle class="o-mem" cx="50.0" cy="-86.6" r="2.2"/><circle class="o-mem" cx="58.8" cy="-80.9" r="2.2"/><circle class="o-mem" cx="66.9" cy="-74.3" r="2.2"/><circle class="o-mem" cx="74.3" cy="-66.9" r="2.2"/><circle class="o-mem" cx="80.9" cy="-58.8" r="2.2"/><circle class="o-mem" cx="86.6" cy="-50.0" r="2.2"/><circle class="o-mem" cx="91.4" cy="-40.7" r="2.2"/><circle class="o-mem" cx="95.1" cy="-30.9" r="2.2"/><circle class="o-mem" cx="97.8" cy="-20.8" r="2.2"/><circle class="o-mem" cx="99.5" cy="-10.5" r="2.2"/><circle class="o-mem" cx="100.0" cy="-0.0" r="2.2"/><circle class="o-mem" cx="99.5" cy="10.5" r="2.2"/><circle class="o-mem" cx="97.8" cy="20.8" r="2.2"/><circle class="o-mem" cx="95.1" cy="30.9" r="2.2"/><circle class="o-mem" cx="91.4" cy="40.7" r="2.2"/><circle class="o-mem" cx="86.6" cy="50.0" r="2.2"/><circle class="o-mem" cx="80.9" cy="58.8" r="2.2"/><circle class="o-mem" cx="74.3" cy="66.9" r="2.2"/><circle class="o-mem" cx="66.9" cy="74.3" r="2.2"/><circle class="o-mem" cx="58.8" cy="80.9" r="2.2"/><circle class="o-mem" cx="50.0" cy="86.6" r="2.2"/><circle class="o-mem" cx="40.7" cy="91.4" r="2.2"/><circle class="o-mem" cx="30.9" cy="95.1" r="2.2"/><circle class="o-mem" cx="20.8" cy="97.8" r="2.2"/><circle class="o-mem" cx="10.5" cy="99.5" r="2.2"/><circle class="o-mem" cx="0.0" cy="100.0" r="2.2"/><circle class="o-mem" cx="-10.5" cy="99.5" r="2.2"/><circle class="o-mem" cx="-20.8" cy="97.8" r="2.2"/><circle class="o-mem" cx="-30.9" cy="95.1" r="2.2"/><circle class="o-mem" cx="-40.7" cy="91.4" r="2.2"/><circle class="o-mem" cx="-50.0" cy="86.6" r="2.2"/><circle class="o-mem" cx="-58.8" cy="80.9" r="2.2"/><circle class="o-mem" cx="-66.9" cy="74.3" r="2.2"/><circle class="o-mem" cx="-74.3" cy="66.9" r="2.2"/><circle class="o-mem" cx="-80.9" cy="58.8" r="2.2"/><circle class="o-mem" cx="-86.6" cy="50.0" r="2.2"/><circle class="o-mem" cx="-91.4" cy="40.7" r="2.2"/><circle class="o-mem" cx="-95.1" cy="30.9" r="2.2"/><circle class="o-mem" cx="-97.8" cy="20.8" r="2.2"/><circle class="o-mem" cx="-99.5" cy="10.5" r="2.2"/><circle class="o-mem" cx="-100.0" cy="0.0" r="2.2"/><circle class="o-mem" cx="-99.5" cy="-10.5" r="2.2"/><circle class="o-mem" cx="-97.8" cy="-20.8" r="2.2"/><circle class="o-mem" cx="-95.1" cy="-30.9" r="2.2"/><circle class="o-mem" cx="-91.4" cy="-40.7" r="2.2"/><circle class="o-mem" cx="-86.6" cy="-50.0" r="2.2"/><circle class="o-mem" cx="-80.9" cy="-58.8" r="2.2"/><circle class="o-mem" cx="-74.3" cy="-66.9" r="2.2"/><circle class="o-mem" cx="-66.9" cy="-74.3" r="2.2"/><circle class="o-mem" cx="-58.8" cy="-80.9" r="2.2"/><circle class="o-mem" cx="-50.0" cy="-86.6" r="2.2"/><circle class="o-mem" cx="-40.7" cy="-91.4" r="2.2"/><circle class="o-mem" cx="-30.9" cy="-95.1" r="2.2"/><circle class="o-mem" cx="-20.8" cy="-97.8" r="2.2"/><circle class="o-mem" cx="-10.5" cy="-99.5" r="2.2"/></g>
-        <g class="o-inner"><circle class="o-dir" cx="0.0" cy="-58.0" r="7"/><circle class="o-dir" cx="34.1" cy="-46.9" r="7"/><circle class="o-dir" cx="55.2" cy="-17.9" r="7"/><circle class="o-dir" cx="55.2" cy="17.9" r="7"/><circle class="o-dir" cx="34.1" cy="46.9" r="7"/><circle class="o-dir" cx="0.0" cy="58.0" r="7"/><circle class="o-dir" cx="-34.1" cy="46.9" r="7"/><circle class="o-dir" cx="-55.2" cy="17.9" r="7"/><circle class="o-dir" cx="-55.2" cy="-17.9" r="7"/><circle class="o-dir" cx="-34.1" cy="-46.9" r="7"/></g>
-        <circle class="o-core" r="27"/><text class="o-label" y="1" text-anchor="middle" dominant-baseline="middle">VP</text>
-      </svg>
+        
       </div>
       <ul class="misa-stats">
         <li><b>10</b><span>directors and their teams</span></li>
@@ -601,32 +595,7 @@
     </ul>
   </section>
 
-  <section id="outside" class="reveal">
-    <h2>Outside work</h2>
-    <div class="outside">
-      <div class="job">
-<pre class="ascii" aria-hidden="true">      ,--.
-   __/ :: \__
-  (__________)&gt;</pre>
-        <h3>Training for a marathon</h3>
-      </div>
-      <div class="job">
-<pre class="ascii" aria-hidden="true">  .-----.
- ( o o o )  o
-  '-----'
-     |</pre>
-        <h3>Playing pickleball</h3>
-      </div>
-      <div class="job">
-<pre class="ascii" aria-hidden="true">   ~  ~  ~
- .--------.
-(__________)=====</pre>
-        <h3>Cooking something new</h3>
-      </div>
-    </div>
-    <p class="chat">Always up for a good conversation, whether it's about process improvement, data, or the best food spots in Vancouver.</p>
-  </section>
-
+  
   <footer id="contact" class="reveal">
     <canvas class="pond" aria-hidden="true"></canvas>
     <p class="pond-hint">Click the pond to feed the koi.</p>
@@ -750,32 +719,10 @@
   })();
 </script>
 <script>
-  /* MISA orbit tweak panel. Only with ?tweak. */
-  (function () {
-    var m = document.querySelector('.misa');
-    if (!m || !/[?&]tweak\b/.test(location.search)) return;
-    var box = document.createElement('div');
-    box.setAttribute('style', 'position:fixed;left:12px;bottom:12px;z-index:50;width:220px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 32px -12px rgba(17,24,39,.35);padding:14px 16px;font:13px/1.4 Inter,system-ui,sans-serif;color:#111827');
-    var out = document.createElement('p'), v = { speed: 1, size: 1 };
-    out.setAttribute('style', 'margin:10px 0 0;font:12px/1.5 ui-monospace,Menlo,monospace;color:#4b5563;max-width:none');
-    function show() { out.textContent = 'orbit speed ' + v.speed + ', size ' + v.size; }
-    var t = document.createElement('strong'); t.textContent = 'MISA orbit'; box.appendChild(t);
-    [['speed', 'Speed', 0, 6, 0.1, '--os'], ['size', 'Size', 0.6, 1.4, 0.05, '--oz']].forEach(function (d) {
-      var lab = document.createElement('label'); lab.setAttribute('style', 'display:block;margin-top:10px');
-      var n = document.createElement('span'); n.textContent = d[1]; n.style.display = 'block';
-      var inp = document.createElement('input'); inp.type = 'range'; inp.min = d[2]; inp.max = d[3]; inp.step = d[4]; inp.value = 1;
-      inp.setAttribute('style', 'width:100%;margin:2px 0 0');
-      inp.addEventListener('input', function () { v[d[0]] = parseFloat(inp.value); m.style.setProperty(d[5], Math.max(v[d[0]], 0.001)); show(); });
-      lab.appendChild(n); lab.appendChild(inp); box.appendChild(lab);
-    });
-    box.appendChild(out); show(); document.body.appendChild(box);
-  })();
-</script>
-<script>
   /* Koi in the empty side margins on wide screens. Decorative. Off on narrow screens, under reduced motion, and when the tab is hidden. */
   (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var wide = window.matchMedia('(min-width: 1220px)');
+    var wide = window.matchMedia('(min-width: 1320px)');
     var cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
     cv.setAttribute('style', 'position:fixed;inset:0;z-index:0;pointer-events:none;display:none');
@@ -786,7 +733,7 @@
       [R, G, R, R, G, G, R, G, G], [G, R, G, K, G, R, G, G, G], [K, R, K, G, R, K, G, K, K],
       [Y, Y, Y, Y, Y, Y, Y, Y, Y], [B, B, B, B, B, B, B, B, B]
     ];
-    var BODY = '@O0Ooo:~<', GAP = 9, CONTENT = 880;
+    var BODY = '@O0Ooo:~<', GAP = 9, CONTENT = 1080;
     var fish = [], w = 0, h = 0, on = false, raf = 0, last = 0;
     function laneX(f) { var m = (w - CONTENT) / 2; return f.side < 0 ? m / 2 : w - m / 2; }
     function make(i) {
