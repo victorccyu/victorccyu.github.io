@@ -147,6 +147,8 @@
   .case { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
   .case:hover { transform: translateY(-3px); box-shadow: 0 10px 28px -14px rgba(17,24,39,.25); border-color: #bfdbfe; }
   .case .outcome { display: inline-block; font-weight: 700; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); border-radius: 6px; padding: 3px 10px; margin: 0 0 12px; font-size: 14px; }
+  .case-link { margin: 12px 0 0; font-size: 14px; }
+  .case-link a { display: inline-block; padding: 12px 0; font-weight: 600; color: var(--link, #1e3a5f); text-decoration: underline; text-underline-offset: 3px; }
   figure { margin: 18px 0 0; }
   figure img { width: 100%; max-width: 560px; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
   figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
@@ -444,12 +446,12 @@
       <p class="big-label">less manual invoice processing, estimated</p>
       <p class="org">Vancouver Coastal Health · Testing</p>
       <h3>Invoice processing automation testing</h3>
-      <p class="sum">I checked 1,200+ invoices against an automated model so it could be trusted at scale.</p>
+      <p class="sum">I checked 1,000+ invoices against an automated model so it could be trusted at scale.</p>
       <details>
         <summary>Read more</summary>
         <dl>
           <dt>Problem</dt><dd>An automated invoice model had to be tested before it could be trusted at scale.</dd>
-          <dt>Approach</dt><dd>I reviewed 1,200+ invoices against the model's output and built a test tracker to log errors, spot patterns and find root causes. Results for the facilities category went into retraining the model. I also ran check-ins with teammates and showed them how to document edge cases consistently.</dd>
+          <dt>Approach</dt><dd>I reviewed 1,000+ invoices against the model's output and built a test tracker to log errors, spot patterns and find root causes. Results for the facilities category went into retraining the model. I also ran check-ins with teammates and showed them how to document edge cases consistently.</dd>
           <dt>Result</dt><dd>An estimated 80% cut in manual processing time, and better training data for the next version.</dd>
         </dl>
       </details>
@@ -508,6 +510,27 @@
         </dl>
       </details>
       <p class="stack">Google Sheets</p>
+    </article>
+    <article class="case">
+      <p class="big">3 parts</p>
+      <p class="big-label">one sheet, one script, one page</p>
+      <p class="org">Personal project</p>
+      <h3>A budget tracker on free tools</h3>
+      <p class="sum">I built a small working system that shows my spending across four cards and a chequing account before the statements close.</p>
+      <details>
+        <summary>Read more</summary>
+        <dl>
+          <dt>Problem</dt><dd>My spending was spread across four credit cards and a chequing account, and I could not see a month's total until the statements closed.</dd>
+          <dt>Approach</dt><dd>A Google Sheet holds every transaction and is the one source of truth. A small read-only script sends the monthly totals to a simple web page. The page shows totals, predicted next statements and a view for each card. Private numbers stay out of the public code, because the page reads them through a protected link.</dd>
+          <dt>Result</dt><dd>It went live on December 17, 2026. I check every change against the sheet before it ships.</dd>
+        </dl>
+      </details>
+      <figure>
+        <img src="images/budget-demo.png" alt="Demo version of the budget tracker page with made-up numbers, showing summary cards, card statements and predicted next statements" width="1100" height="505" loading="lazy">
+        <figcaption>A demo version with made-up numbers.</figcaption>
+      </figure>
+      <p class="case-link"><a href="https://github.com/victorccyu/Budget-Tracker" target="_blank" rel="noopener">See the code on GitHub</a></p>
+      <p class="stack">Google Sheets · Apps Script · GitHub Pages</p>
     </article>
     </div>
   </section></div>
