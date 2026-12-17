@@ -74,8 +74,7 @@
 
   nav {
     position: sticky; top: 0; z-index: 5;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
@@ -746,7 +745,7 @@
   /* Koi in the empty side margins on wide screens. Decorative. Off on narrow screens, under reduced motion, and when the tab is hidden. */
   (function () {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var wide = window.matchMedia('(min-width: 1320px)');
+    var wide = window.matchMedia('(min-width: 1440px)');
     var cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
     cv.setAttribute('style', 'position:fixed;inset:0;z-index:0;pointer-events:none;display:none');
