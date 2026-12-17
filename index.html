@@ -759,19 +759,36 @@
     cv.setAttribute('style', 'position:fixed;inset:0;z-index:0;pointer-events:none;display:none');
     document.body.appendChild(cv);
     var ctx = cv.getContext('2d');
-    var R = '#dc2626', G = '#9ca3af', K = '#1f2937', Y = '#d97706', B = '#92400e';
-    var PATTERNS = [
-      [R, G, R, R, G, G, R, G, G], [G, R, G, K, G, R, G, G, G], [K, R, K, G, R, K, G, K, K],
-      [Y, Y, Y, Y, Y, Y, Y, Y, Y], [B, B, B, B, B, B, B, B, B]
+    var CELL = 4, LEN = 36, OW = 22, OH = LEN + 8, RAMP = '#%+=:';
+    var oc = document.createElement('canvas'); oc.width = OW; oc.height = OH;
+    var octx = oc.getContext('2d', { willReadFrequently: true });
+    var VAR = [
+      { base: '#e5e7eb', fin: 'rgba(160,172,190,0.92)', marks: [['#dc2626', 3]] },
+      { base: '#e5e7eb', fin: 'rgba(160,172,190,0.92)', marks: [['#dc2626', 2], ['#1f2937', 3]] },
+      { base: '#e0a21a', fin: 'rgba(214,150,40,0.9)', marks: [['#f5c451', 2]] },
+      { base: '#a8612a', fin: 'rgba(150,100,60,0.9)', marks: [['#7c4a1d', 2]] }
     ];
-    var BODY = '@O0Ooo:~<', GAP = 9, CONTENT = 1080;
-    var fish = [], w = 0, h = 0, on = false, raf = 0, last = 0;
-    function laneX(f) { var m = (w - CONTENT) / 2; return f.side < 0 ? m / 2 : w - m / 2; }
+    var PROFILE = [[0, 0.34], [0.08, 0.76], [0.28, 1], [0.55, 0.72], [0.8, 0.32], [1, 0.14]];
+    var fish = [], w = 0, h = 0, on = false, raf = 0, last = 0, CONTENT = 1080;
+    function laneX(f) { var m = (w - CONTENT) / 2; return (f.side < 0 ? m / 2 : w - m / 2) + f.off; }
+    function prof(u) {
+      for (var i = 1; i < PROFILE.length; i++) {
+        if (u <= PROFILE[i][0]) {
+          var a = PROFILE[i - 1], b = PROFILE[i], t = (u - a[0]) / (b[0] - a[0]);
+          return a[1] + (b[1] - a[1]) * t;
+        }
+      }
+      return PROFILE[PROFILE.length - 1][1];
+    }
     function make(i) {
+      var v = VAR[i % VAR.length], patches = [];
+      v.marks.forEach(function (m) {
+        for (var k = 0; k < m[1]; k++) patches.push({ c: m[0], u: 0.12 + Math.random() * 0.58, o: Math.random() - 0.5, r: 1.6 + Math.random() * 1.6 });
+      });
       return {
-        side: i % 2 ? 1 : -1, dir: i < 2 ? Math.PI / 2 : -Math.PI / 2,
+        sc: [0.85, 0.55, 0.7, 0.45][i % 4], side: i % 2 ? 1 : -1, off: i < 2 ? -22 : 22, dir: i < 2 ? Math.PI / 2 : -Math.PI / 2,
         y: Math.random() * h, v: 10 + Math.random() * 8, wob: Math.random() * 6.28,
-        pat: PATTERNS[i % PATTERNS.length]
+        base: v.base, fin: v.fin, patches: patches
       };
     }
     function resize() {
@@ -785,21 +802,69 @@
         var f = fish[i];
         f.wob += dt * 1.5;
         f.y += Math.sin(f.dir) * f.v * dt;
-        if (f.y > h + 120) f.y = -120;
-        if (f.y < -120) f.y = h + 120;
+        if (f.y > h + 160) f.y = -160;
+        if (f.y < -160) f.y = h + 160;
       }
+    }
+    /* Draw one fish head-up into the small offscreen canvas, 1 pixel per tile. */
+    function drawFish(f) {
+      var cx = OW / 2, top = 3, span = LEN;
+      function at(u) { return { x: cx + Math.sin(f.wob - u * 3.2) * 1.3 * (0.2 + u), y: top + u * span }; }
+      octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, OW, OH);
+      octx.setTransform(f.sc, 0, 0, f.sc, cx * (1 - f.sc), top * (1 - f.sc));
+      var U = 0.8, n = 16, i, p, hw, L = [], Rr = [];
+      for (i = 0; i <= n; i++) { var u = U * i / n; p = at(u); hw = 3.3 * prof(u); L.push([p.x - hw, p.y]); Rr.push([p.x + hw, p.y]); }
+      var q = at(U), t1 = at(1);
+      octx.fillStyle = f.fin;
+      octx.beginPath(); octx.moveTo(q.x - 1.2, q.y);
+      octx.quadraticCurveTo(t1.x - 4.2, q.y + 2.5, t1.x - 3.6, t1.y + 1);
+      octx.quadraticCurveTo(t1.x - 1.4, t1.y - 0.4, t1.x, t1.y - 1.2);
+      octx.quadraticCurveTo(t1.x + 1.4, t1.y - 0.4, t1.x + 3.6, t1.y + 1);
+      octx.quadraticCurveTo(t1.x + 4.2, q.y + 2.5, q.x + 1.2, q.y);
+      octx.closePath(); octx.fill();
+      var flap = Math.sin(f.wob * 1.6) * 0.5;
+      [[0.24, 3.2], [0.56, 2]].forEach(function (fn) {
+        var s = at(fn[0]), hh = 3.3 * prof(fn[0]);
+        [-1, 1].forEach(function (sd) {
+          octx.beginPath(); octx.moveTo(s.x + sd * hh * 0.7, s.y);
+          octx.lineTo(s.x + sd * (hh + fn[1] + flap), s.y + fn[1] * 0.9);
+          octx.lineTo(s.x + sd * hh * 0.7, s.y + fn[1] * 0.5); octx.closePath(); octx.fill();
+        });
+      });
+      octx.beginPath(); octx.moveTo(L[0][0], L[0][1]);
+      for (i = 1; i < L.length; i++) octx.lineTo(L[i][0], L[i][1]);
+      for (i = Rr.length - 1; i >= 0; i--) octx.lineTo(Rr[i][0], Rr[i][1]);
+      octx.closePath();
+      octx.fillStyle = f.base; octx.fill();
+      octx.save(); octx.clip();
+      f.patches.forEach(function (m) {
+        var s = at(m.u), hh = 3.3 * prof(m.u);
+        octx.fillStyle = m.c; octx.beginPath(); octx.arc(s.x + m.o * hh, s.y, m.r, 0, 6.2832); octx.fill();
+      });
+      octx.restore();
+      octx.strokeStyle = 'rgba(51,65,85,0.55)'; octx.lineWidth = 0.7; octx.stroke();
+      var e = at(0.07), eh = 3.3 * prof(0.07);
+      octx.fillStyle = '#111827'; octx.fillRect(e.x - eh * 0.55 - 0.5, e.y, 1, 1); octx.fillRect(e.x + eh * 0.55 - 0.5, e.y, 1, 1);
     }
     function draw() {
       ctx.clearRect(0, 0, w, h);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '700 12px ui-monospace, Menlo, Consolas, monospace';
-      ctx.globalAlpha = 0.45;
-      for (var i = 0; i < fish.length; i++) {
-        var f = fish[i], cx = laneX(f);
-        for (var k = BODY.length - 1; k >= 0; k--) {
-          var x = cx + Math.sin(f.wob - k * 0.7) * 4, y = f.y - Math.sin(f.dir) * k * GAP;
-          ctx.save(); ctx.translate(x, y); ctx.rotate(f.dir);
-          ctx.fillStyle = f.pat[k]; ctx.fillText(BODY.charAt(k), 0, 0); ctx.restore();
+      ctx.font = '700 ' + Math.round(CELL * 0.9) + 'px ui-monospace, Menlo, Consolas, monospace';
+      ctx.globalAlpha = 0.5;
+      for (var n = 0; n < fish.length; n++) {
+        var f = fish[n], lx = laneX(f), down = Math.sin(f.dir) > 0;
+        drawFish(f);
+        var px = octx.getImageData(0, 0, OW, OH).data;
+        for (var j = 0; j < OH; j++) for (var i = 0; i < OW; i++) {
+          var o = (j * OW + i) * 4;
+          if (px[o + 3] < 90) continue;
+          var r = px[o], g = px[o + 1], b = px[o + 2];
+          var x = lx + (i - OW / 2) * CELL, y = down ? f.y - (j - 3) * CELL : f.y + (j - 3) * CELL;
+          ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+          ctx.fillRect(x - CELL / 2 + 0.5, y - CELL / 2 + 0.5, CELL - 1, CELL - 1);
+          var lum = (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+          ctx.fillStyle = 'rgb(' + (r * 0.55 | 0) + ',' + (g * 0.55 | 0) + ',' + (b * 0.55 | 0) + ')';
+          ctx.fillText(RAMP.charAt(Math.min(4, (1 - lum) * 5 | 0)), x, y + 0.5);
         }
       }
       ctx.globalAlpha = 1;
@@ -837,12 +902,12 @@
     var NSEG = 14;
     /* Varieties: a base colour, a fin colour and how to scatter markings: [colour, count, min size, max size]. */
     var VARIETIES = [
-      { base: '#fbfbfc', fin: 'rgba(148,163,184,0.6)', marks: [['#dc2626', 4, 0.5, 0.9]] },                                 /* kohaku */
-      { base: '#fbfbfc', fin: 'rgba(148,163,184,0.6)', marks: [['#dc2626', 3, 0.5, 0.85], ['#1f2937', 4, 0.25, 0.45]] },   /* sanke */
-      { base: '#1f2937', fin: 'rgba(71,85,105,0.55)', marks: [['#dc2626', 3, 0.5, 0.85], ['#f3f4f6', 3, 0.4, 0.7]] },     /* showa */
-      { base: '#e0a21c', fin: 'rgba(240,190,70,0.6)', marks: [['#f6cf6b', 2, 0.35, 0.6]] },                                 /* ogon */
-      { base: '#a45a2a', fin: 'rgba(190,130,90,0.55)', marks: [['#c98a55', 2, 0.35, 0.6]] },                              /* chagoi */
-      { base: '#fbfbfc', fin: 'rgba(148,163,184,0.6)', marks: [['#dc2626', 1, 0.7, 0.8]], tancho: true }                    /* tancho */
+      { base: '#fbfbfc', fin: 'rgba(160,172,190,0.9)', marks: [['#dc2626', 4, 0.5, 0.9]] },                                 /* kohaku */
+      { base: '#fbfbfc', fin: 'rgba(160,172,190,0.9)', marks: [['#dc2626', 3, 0.5, 0.85], ['#1f2937', 4, 0.25, 0.45]] },   /* sanke */
+      { base: '#1f2937', fin: 'rgba(80,92,110,0.9)', marks: [['#dc2626', 3, 0.5, 0.85], ['#f3f4f6', 3, 0.4, 0.7]] },     /* showa */
+      { base: '#e0a21c', fin: 'rgba(236,190,80,0.9)', marks: [['#f6cf6b', 2, 0.35, 0.6]] },                                 /* ogon */
+      { base: '#a45a2a', fin: 'rgba(196,140,98,0.9)', marks: [['#c98a55', 2, 0.35, 0.6]] },                              /* chagoi */
+      { base: '#fbfbfc', fin: 'rgba(160,172,190,0.9)', marks: [['#dc2626', 1, 0.7, 0.8]], tancho: true }                    /* tancho */
     ];
     var PROFILE = [[0, 0.34], [0.08, 0.76], [0.28, 1], [0.55, 0.72], [0.8, 0.32], [1, 0.14]];
     var CELL = 5, oc = document.createElement('canvas'), octx = oc.getContext('2d', { willReadFrequently: true }), cw = 0, ch = 0;
@@ -858,7 +923,7 @@
     function make(i) {
       var dir = Math.random() < 0.5 ? 0 : Math.PI, v = VARIETIES[i % VARIETIES.length], f = {
         x: Math.random() * w, y: 28 + Math.random() * Math.max(h - 56, 1), course: dir, a: dir,
-        v: 16 + Math.random() * 12, wob: Math.random() * 6.28, wf: 0.5 + Math.random() * 0.5, r: Math.random(), v0: v, seg: [], patches: []
+        v: 16 + Math.random() * 12, wob: Math.random() * 6.28, wf: 0.5 + Math.random() * 0.5, r: (i * 0.618 + 0.15 + Math.random() * 0.1) % 1, v0: v, seg: [], patches: []
       };
       for (var k = 0; k < NSEG; k++) f.seg.push({ x: f.x - Math.cos(dir) * k * 8, y: f.y });
       v.marks.forEach(function (m) {
@@ -873,14 +938,14 @@
       fish.length = n;
     }
     function flen(f) { return (w < 640 ? 118 : 176) * fscale(f); }
-    function fscale(f) { return P.size * (1 + (f.r - 0.5) * 0.8 * P.vary); }
+    function fscale(f) { return P.size * 1.054 * (1 - (1 - f.r) * P.vary * 0.9); }
     function turn(from, to) { var d = to - from; while (d > Math.PI) d -= 6.2832; while (d < -Math.PI) d += 6.2832; return d; }
     function step(dt) {
       var i, k, f;
       for (i = 0; i < fish.length; i++) {
         f = fish[i]; f.wob += dt * f.wf;
         var gap = flen(f) / (NSEG - 1);
-        var goal = f.course + Math.sin(f.wob) * 0.45, best = 150 * 150, hit = -1;
+        var goal = f.course + Math.sin(f.wob) * 0.28, best = 150 * 150, hit = -1;
         for (k = 0; k < food.length; k++) {
           var dx = food[k].x - f.x, dy = food[k].y - f.y, dd = dx * dx + dy * dy;
           if (dd < best) { best = dd; hit = k; }
@@ -935,7 +1000,7 @@
     function at(f, u) {
       var p = u * (NSEG - 1), i = Math.min(Math.floor(p), NSEG - 2), q = p - i, a = f.seg[i], b = f.seg[i + 1];
       var dx = a.x - b.x, dy = a.y - b.y, l = Math.sqrt(dx * dx + dy * dy) || 1;
-      return { x: a.x + (b.x - a.x) * q, y: a.y + (b.y - a.y) * q, dx: dx / l, dy: dy / l, hw: flen(f) * 0.072 * prof(u) };
+      return { x: a.x + (b.x - a.x) * q, y: a.y + (b.y - a.y) * q, dx: dx / l, dy: dy / l, hw: flen(f) * 0.085 * prof(u) };
     }
     function bodyPath(c, f, ox, oy) {
       var i, n = 26, pts = [], p;
@@ -946,20 +1011,21 @@
       c.closePath();
     }
     function drawFish(c, f) {
-      var L = flen(f), p, side, tail = at(f, 1), sway = Math.sin(clock * 3 * (0.6 + f.wf) + f.wob) * 0.35;
+      var L = flen(f), p, side, tail = at(f, 1), sway = Math.sin(clock * 1.8 * (0.6 + f.wf) + f.wob) * 0.14;
       c.fillStyle = f.v0.fin;
-      /* tail fin, a fork that sways */
-      var ta = Math.atan2(tail.dy, tail.dx) + sway, tl = L * 0.26, tw = L * 0.13, cs = Math.cos(ta), sn = Math.sin(ta);
+      /* tail fin, a short broad fan with a shallow notch. dx,dy points toward the head, so flip it to point back. */
+      var ta = Math.atan2(-tail.dy, -tail.dx) + sway, tl = L * 0.19, tw = L * 0.1, cs = Math.cos(ta), sn = Math.sin(ta);
+      function tp(a, b) { return [tail.x + cs * tl * a - sn * tw * b, tail.y + sn * tl * a + cs * tw * b]; }
+      var q0 = tp(0.5, 1.05), q1 = tp(1, 1), q2 = tp(0.9, 0.4), q3 = tp(0.72, 0), q4 = tp(0.9, -0.4), q5 = tp(1, -1), q6 = tp(0.5, -1.05);
       c.beginPath(); c.moveTo(tail.x - tail.dy * tail.hw, tail.y + tail.dx * tail.hw);
-      c.lineTo(tail.x + cs * tl - sn * tw, tail.y + sn * tl + cs * tw);
-      c.lineTo(tail.x + cs * tl * 0.55, tail.y + sn * tl * 0.55);
-      c.lineTo(tail.x + cs * tl + sn * tw, tail.y + sn * tl - cs * tw);
-      c.lineTo(tail.x + tail.dy * tail.hw, tail.y - tail.dx * tail.hw); c.closePath(); c.fill();
+      c.quadraticCurveTo(q0[0], q0[1], q1[0], q1[1]); c.quadraticCurveTo(q2[0], q2[1], q3[0], q3[1]);
+      c.quadraticCurveTo(q4[0], q4[1], q5[0], q5[1]); c.quadraticCurveTo(q6[0], q6[1], tail.x + tail.dy * tail.hw, tail.y - tail.dx * tail.hw);
+      c.closePath(); c.fill();
       /* pectoral and pelvic fins */
-      [[0.24, 0.2, 0.9], [0.56, 0.11, 0.6]].forEach(function (fn) {
+      [[0.24, 0.12, 1.8], [0.56, 0.075, 1.5]].forEach(function (fn) {
         p = at(f, fn[0]);
         for (side = -1; side <= 1; side += 2) {
-          var fa = Math.atan2(p.dy, p.dx) + side * (2.5 + Math.sin(clock * 2.2 + f.wob + side) * 0.22), fl = L * fn[1];
+          var fa = Math.atan2(p.dy, p.dx) + side * (2.5 + Math.sin(clock * 1.6 + f.wob + side) * 0.1), fl = L * fn[1];
           var bx = p.x - p.dy * p.hw * side * 0.9, by = p.y + p.dx * p.hw * side * 0.9;
           var tx = bx + Math.cos(fa) * fl, ty = by + Math.sin(fa) * fl, nx = -Math.sin(fa) * fl * 0.22 * fn[2], ny = Math.cos(fa) * fl * 0.22 * fn[2];
           c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx + (tx - bx) * 0.5 + nx, by + (ty - by) * 0.5 + ny, tx, ty);
